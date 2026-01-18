@@ -1,0 +1,784 @@
+local Player = game:GetService("Players").LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- Территория между двумя точками (обновлённые координаты)
+local PointA = Vector3.new(273, 3, -69)
+local PointB = Vector3.new(208, 3, 69)
+
+-- Modern GUI
+local ScreenGui = Instance.new("ScreenGui")
+local MainContainer = Instance.new("Frame")
+local BlurEffect = Instance.new("Frame")
+
+local Header = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local Subtitle = Instance.new("TextLabel")
+local CloseBtn = Instance.new("ImageButton")
+
+local StatsContainer = Instance.new("Frame")
+local StatsGrid = Instance.new("Frame")
+
+local CoverageCard = Instance.new("Frame")
+local CoverageIcon = Instance.new("TextLabel")
+local CoverageTitle = Instance.new("TextLabel")
+local CoverageValue = Instance.new("TextLabel")
+local CoverageProgress = Instance.new("Frame")
+local CoverageFill = Instance.new("Frame")
+
+local PointsCard = Instance.new("Frame")
+local PointsIcon = Instance.new("TextLabel")
+local PointsTitle = Instance.new("TextLabel")
+local PointsValue = Instance.new("TextLabel")
+
+local DeathsCard = Instance.new("Frame")
+local DeathsIcon = Instance.new("TextLabel")
+local DeathsTitle = Instance.new("TextLabel")
+local DeathsValue = Instance.new("TextLabel")
+
+local TimeCard = Instance.new("Frame")
+local TimeIcon = Instance.new("TextLabel")
+local TimeTitle = Instance.new("TextLabel")
+local TimeValue = Instance.new("TextLabel")
+
+local ControlsContainer = Instance.new("Frame")
+local StatusIndicator = Instance.new("Frame")
+local StatusText = Instance.new("TextLabel")
+
+local ControlButtons = Instance.new("Frame")
+local StartButton = Instance.new("TextButton")
+local StopButton = Instance.new("TextButton")
+local TurboToggle = Instance.new("TextButton")
+
+local SettingsContainer = Instance.new("Frame")
+local SpeedControl = Instance.new("Frame")
+local SpeedLabel = Instance.new("TextLabel")
+local SpeedValue = Instance.new("TextLabel")
+local SpeedSlider = Instance.new("Frame")
+local SpeedTrack = Instance.new("Frame")
+local SpeedThumb = Instance.new("Frame")
+
+local MapPreview = Instance.new("Frame")
+local MapLabel = Instance.new("TextLabel")
+local MapBounds = Instance.new("TextLabel")
+
+local Footer = Instance.new("Frame")
+local KeybindHint = Instance.new("TextLabel")
+local Version = Instance.new("TextLabel")
+
+-- ScreenGui
+ScreenGui.Name = "PatrolHub"
+ScreenGui.Parent = PlayerGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+-- Blur эффект
+BlurEffect.Name = "BlurEffect"
+BlurEffect.Parent = ScreenGui
+BlurEffect.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+BlurEffect.BackgroundTransparency = 0.7
+BlurEffect.BorderSizePixel = 0
+BlurEffect.Size = UDim2.new(1, 0, 1, 0)
+BlurEffect.Visible = false
+
+-- Основной контейнер
+MainContainer.Name = "MainContainer"
+MainContainer.Parent = ScreenGui
+MainContainer.BackgroundColor3 = Color3.fromRGB(18, 18, 24)
+MainContainer.BorderSizePixel = 0
+MainContainer.Position = UDim2.new(0.5, -200, 0.5, -175)
+MainContainer.Size = UDim2.new(0, 400, 0, 350)
+MainContainer.AnchorPoint = Vector2.new(0.5, 0.5)
+
+-- Скруглённые углы
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 12)
+UICorner.Parent = MainContainer
+
+local DropShadow = Instance.new("ImageLabel")
+DropShadow.Name = "DropShadow"
+DropShadow.Parent = MainContainer
+DropShadow.BackgroundTransparency = 1
+DropShadow.BorderSizePixel = 0
+DropShadow.Size = UDim2.new(1, 0, 1, 0)
+DropShadow.ZIndex = -1
+DropShadow.Image = "rbxassetid://1316045217"
+DropShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
+DropShadow.ImageTransparency = 0.5
+DropShadow.ScaleType = Enum.ScaleType.Slice
+DropShadow.SliceCenter = Rect.new(10, 10, 118, 118)
+
+-- Header
+Header.Name = "Header"
+Header.Parent = MainContainer
+Header.BackgroundColor3 = Color3.fromRGB(28, 28, 36)
+Header.BorderSizePixel = 0
+Header.Size = UDim2.new(1, 0, 0, 70)
+
+local HeaderCorner = Instance.new("UICorner")
+HeaderCorner.CornerRadius = UDim.new(0, 12)
+HeaderCorner.Parent = Header
+
+Title.Name = "Title"
+Title.Parent = Header
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0, 20, 0, 15)
+Title.Size = UDim2.new(0.7, 0, 0, 30)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "PATROL HUB"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 22
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+Subtitle.Name = "Subtitle"
+Subtitle.Parent = Header
+Subtitle.BackgroundTransparency = 1
+Subtitle.Position = UDim2.new(0, 20, 0, 40)
+Subtitle.Size = UDim2.new(0.7, 0, 0, 20)
+Subtitle.Font = Enum.Font.Gotham
+Subtitle.Text = "Агрессивное патрулирование территории"
+Subtitle.TextColor3 = Color3.fromRGB(180, 180, 200)
+Subtitle.TextSize = 12
+Subtitle.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Кнопка закрытия
+CloseBtn.Name = "CloseBtn"
+CloseBtn.Parent = Header
+CloseBtn.BackgroundTransparency = 1
+CloseBtn.Position = UDim2.new(0.9, 0, 0.5, -15)
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.Image = "rbxassetid://3926305904"
+CloseBtn.ImageRectOffset = Vector2.new(924, 724)
+CloseBtn.ImageRectSize = Vector2.new(36, 36)
+CloseBtn.ImageColor3 = Color3.fromRGB(220, 220, 220)
+
+-- Статистика
+StatsContainer.Name = "StatsContainer"
+StatsContainer.Parent = MainContainer
+StatsContainer.BackgroundTransparency = 1
+StatsContainer.Position = UDim2.new(0, 20, 0, 85)
+StatsContainer.Size = UDim2.new(1, -40, 0, 80)
+
+StatsGrid.Name = "StatsGrid"
+StatsGrid.Parent = StatsContainer
+StatsGrid.BackgroundTransparency = 1
+StatsGrid.Size = UDim2.new(1, 0, 1, 0)
+
+-- Карточка покрытия
+CoverageCard.Name = "CoverageCard"
+CoverageCard.Parent = StatsGrid
+CoverageCard.BackgroundColor3 = Color3.fromRGB(28, 28, 36)
+CoverageCard.BorderSizePixel = 0
+CoverageCard.Size = UDim2.new(0.48, 0, 1, 0)
+
+local CoverageCorner = Instance.new("UICorner")
+CoverageCorner.CornerRadius = UDim.new(0, 8)
+CoverageCorner.Parent = CoverageCard
+
+CoverageIcon.Name = "CoverageIcon"
+CoverageIcon.Parent = CoverageCard
+CoverageIcon.BackgroundTransparency = 1
+CoverageIcon.Position = UDim2.new(0, 15, 0, 15)
+CoverageIcon.Size = UDim2.new(0, 20, 0, 20)
+CoverageIcon.Font = Enum.Font.GothamBold
+CoverageIcon.Text = "▰"
+CoverageIcon.TextColor3 = Color3.fromRGB(100, 200, 255)
+CoverageIcon.TextSize = 18
+
+CoverageTitle.Name = "CoverageTitle"
+CoverageTitle.Parent = CoverageCard
+CoverageTitle.BackgroundTransparency = 1
+CoverageTitle.Position = UDim2.new(0, 45, 0, 15)
+CoverageTitle.Size = UDim2.new(0.7, 0, 0, 20)
+CoverageTitle.Font = Enum.Font.Gotham
+CoverageTitle.Text = "Покрытие"
+CoverageTitle.TextColor3 = Color3.fromRGB(180, 180, 200)
+CoverageTitle.TextSize = 12
+CoverageTitle.TextXAlignment = Enum.TextXAlignment.Left
+
+CoverageValue.Name = "CoverageValue"
+CoverageValue.Parent = CoverageCard
+CoverageValue.BackgroundTransparency = 1
+CoverageValue.Position = UDim2.new(0, 15, 0, 35)
+CoverageValue.Size = UDim2.new(1, -30, 0, 25)
+CoverageValue.Font = Enum.Font.GothamBold
+CoverageValue.Text = "0%"
+CoverageValue.TextColor3 = Color3.fromRGB(255, 255, 255)
+CoverageValue.TextSize = 20
+CoverageValue.TextXAlignment = Enum.TextXAlignment.Left
+
+CoverageProgress.Name = "CoverageProgress"
+CoverageProgress.Parent = CoverageCard
+CoverageProgress.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+CoverageProgress.BorderSizePixel = 0
+CoverageProgress.Position = UDim2.new(0, 15, 0, 65)
+CoverageProgress.Size = UDim2.new(1, -30, 0, 4)
+
+local ProgressCorner = Instance.new("UICorner")
+ProgressCorner.CornerRadius = UDim.new(1, 0)
+ProgressCorner.Parent = CoverageProgress
+
+CoverageFill.Name = "CoverageFill"
+CoverageFill.Parent = CoverageProgress
+CoverageFill.BackgroundColor3 = Color3.fromRGB(100, 200, 255)
+CoverageFill.BorderSizePixel = 0
+CoverageFill.Size = UDim2.new(0, 0, 1, 0)
+
+local FillCorner = Instance.new("UICorner")
+FillCorner.CornerRadius = UDim.new(1, 0)
+FillCorner.Parent = CoverageFill
+
+-- Карточка точек
+PointsCard.Name = "PointsCard"
+PointsCard.Parent = StatsGrid
+PointsCard.BackgroundColor3 = Color3.fromRGB(28, 28, 36)
+PointsCard.BorderSizePixel = 0
+PointsCard.Position = UDim2.new(0.52, 0, 0, 0)
+PointsCard.Size = UDim2.new(0.48, 0, 0.48, -5)
+
+local PointsCorner = Instance.new("UICorner")
+PointsCorner.CornerRadius = UDim.new(0, 8)
+PointsCorner.Parent = PointsCard
+
+PointsIcon.Name = "PointsIcon"
+PointsIcon.Parent = PointsCard
+PointsIcon.BackgroundTransparency = 1
+PointsIcon.Position = UDim2.new(0, 15, 0, 10)
+PointsIcon.Size = UDim2.new(0, 20, 0, 20)
+PointsIcon.Font = Enum.Font.GothamBold
+PointsIcon.Text = "●"
+PointsIcon.TextColor3 = Color3.fromRGB(100, 255, 150)
+PointsIcon.TextSize = 14
+
+PointsTitle.Name = "PointsTitle"
+PointsTitle.Parent = PointsCard
+PointsTitle.BackgroundTransparency = 1
+PointsTitle.Position = UDim2.new(0, 45, 0, 10)
+PointsTitle.Size = UDim2.new(0.7, 0, 0, 20)
+PointsTitle.Font = Enum.Font.Gotham
+PointsTitle.Text = "Точки"
+PointsTitle.TextColor3 = Color3.fromRGB(180, 180, 200)
+PointsTitle.TextSize = 11
+PointsTitle.TextXAlignment = Enum.TextXAlignment.Left
+
+PointsValue.Name = "PointsValue"
+PointsValue.Parent = PointsCard
+PointsValue.BackgroundTransparency = 1
+PointsValue.Position = UDim2.new(0, 15, 0, 30)
+PointsValue.Size = UDim2.new(1, -30, 0, 20)
+PointsValue.Font = Enum.Font.GothamBold
+PointsValue.Text = "0/0"
+PointsValue.TextColor3 = Color3.fromRGB(255, 255, 255)
+PointsValue.TextSize = 16
+PointsValue.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Карточка смертей
+DeathsCard.Name = "DeathsCard"
+DeathsCard.Parent = StatsGrid
+DeathsCard.BackgroundColor3 = Color3.fromRGB(28, 28, 36)
+DeathsCard.BorderSizePixel = 0
+DeathsCard.Position = UDim2.new(0.52, 0, 0.52, 5)
+DeathsCard.Size = UDim2.new(0.48, 0, 0.48, -5)
+
+local DeathsCorner = Instance.new("UICorner")
+DeathsCorner.CornerRadius = UDim.new(0, 8)
+DeathsCorner.Parent = DeathsCard
+
+DeathsIcon.Name = "DeathsIcon"
+DeathsIcon.Parent = DeathsCard
+DeathsIcon.BackgroundTransparency = 1
+DeathsIcon.Position = UDim2.new(0, 15, 0, 10)
+DeathsIcon.Size = UDim2.new(0, 20, 0, 20)
+DeathsIcon.Font = Enum.Font.GothamBold
+DeathsIcon.Text = "⚰"
+DeathsIcon.TextColor3 = Color3.fromRGB(255, 100, 100)
+DeathsIcon.TextSize = 14
+
+DeathsTitle.Name = "DeathsTitle"
+DeathsTitle.Parent = DeathsCard
+DeathsTitle.BackgroundTransparency = 1
+DeathsTitle.Position = UDim2.new(0, 45, 0, 10)
+DeathsTitle.Size = UDim2.new(0.7, 0, 0, 20)
+DeathsTitle.Font = Enum.Font.Gotham
+DeathsTitle.Text = "Смерти"
+DeathsTitle.TextColor3 = Color3.fromRGB(180, 180, 200)
+DeathsTitle.TextSize = 11
+DeathsTitle.TextXAlignment = Enum.TextXAlignment.Left
+
+DeathsValue.Name = "DeathsValue"
+DeathsValue.Parent = DeathsCard
+DeathsValue.BackgroundTransparency = 1
+DeathsValue.Position = UDim2.new(0, 15, 0, 30)
+DeathsValue.Size = UDim2.new(1, -30, 0, 20)
+DeathsValue.Font = Enum.Font.GothamBold
+DeathsValue.Text = "0"
+DeathsValue.TextColor3 = Color3.fromRGB(255, 255, 255)
+DeathsValue.TextSize = 16
+DeathsValue.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Карточка времени
+TimeCard.Name = "TimeCard"
+TimeCard.Parent = StatsGrid
+TimeCard.BackgroundColor3 = Color3.fromRGB(28, 28, 36)
+TimeCard.BorderSizePixel = 0
+TimeCard.Position = UDim2.new(0, 0, 0.52, 5)
+TimeCard.Size = UDim2.new(0.48, 0, 0.48, -5)
+
+local TimeCorner = Instance.new("UICorner")
+TimeCorner.CornerRadius = UDim.new(0, 8)
+TimeCorner.Parent = TimeCard
+
+TimeIcon.Name = "TimeIcon"
+TimeIcon.Parent = TimeCard
+TimeIcon.BackgroundTransparency = 1
+TimeIcon.Position = UDim2.new(0, 15, 0, 10)
+TimeIcon.Size = UDim2.new(0, 20, 0, 20)
+TimeIcon.Font = Enum.Font.GothamBold
+TimeIcon.Text = "⏱"
+TimeIcon.TextColor3 = Color3.fromRGB(255, 200, 100)
+TimeIcon.TextSize = 14
+
+TimeTitle.Name = "TimeTitle"
+TimeTitle.Parent = TimeCard
+TimeTitle.BackgroundTransparency = 1
+TimeTitle.Position = UDim2.new(0, 45, 0, 10)
+TimeTitle.Size = UDim2.new(0.7, 0, 0, 20)
+TimeTitle.Font = Enum.Font.Gotham
+TimeTitle.Text = "Время"
+TimeTitle.TextColor3 = Color3.fromRGB(180, 180, 200)
+TimeTitle.TextSize = 11
+TimeTitle.TextXAlignment = Enum.TextXAlignment.Left
+
+TimeValue.Name = "TimeValue"
+TimeValue.Parent = TimeCard
+TimeValue.BackgroundTransparency = 1
+TimeValue.Position = UDim2.new(0, 15, 0, 30)
+TimeValue.Size = UDim2.new(1, -30, 0, 20)
+TimeValue.Font = Enum.Font.GothamBold
+TimeValue.Text = "00:00"
+TimeValue.TextColor3 = Color3.fromRGB(255, 255, 255)
+TimeValue.TextSize = 16
+TimeValue.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Управление
+ControlsContainer.Name = "ControlsContainer"
+ControlsContainer.Parent = MainContainer
+ControlsContainer.BackgroundTransparency = 1
+ControlsContainer.Position = UDim2.new(0, 20, 0, 180)
+ControlsContainer.Size = UDim2.new(1, -40, 0, 100)
+
+-- Индикатор статуса
+StatusIndicator.Name = "StatusIndicator"
+StatusIndicator.Parent = ControlsContainer
+StatusIndicator.BackgroundColor3 = Color3.fromRGB(255, 80, 80)
+StatusIndicator.BorderSizePixel = 0
+StatusIndicator.Position = UDim2.new(0, 0, 0, 0)
+StatusIndicator.Size = UDim2.new(0, 10, 0, 10)
+
+local StatusCorner = Instance.new("UICorner")
+StatusCorner.CornerRadius = UDim.new(1, 0)
+StatusCorner.Parent = StatusIndicator
+
+StatusText.Name = "StatusText"
+StatusText.Parent = ControlsContainer
+StatusText.BackgroundTransparency = 1
+StatusText.Position = UDim2.new(0, 20, 0, -2)
+StatusText.Size = UDim2.new(0.5, 0, 0, 15)
+StatusText.Font = Enum.Font.Gotham
+StatusText.Text = "Ожидание"
+StatusText.TextColor3 = Color3.fromRGB(255, 80, 80)
+StatusText.TextSize = 12
+StatusText.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Кнопки управления
+ControlButtons.Name = "ControlButtons"
+ControlButtons.Parent = ControlsContainer
+ControlButtons.BackgroundTransparency = 1
+ControlButtons.Position = UDim2.new(0, 0, 0, 25)
+ControlButtons.Size = UDim2.new(1, 0, 0, 35)
+
+local function createModernButton(parent, text, color, xPos, width)
+    local btn = Instance.new("TextButton")
+    btn.Name = text .. "Button"
+    btn.Parent = parent
+    btn.BackgroundColor3 = color
+    btn.BorderSizePixel = 0
+    btn.Position = UDim2.new(xPos, 0, 0, 0)
+    btn.Size = UDim2.new(width, 0, 1, 0)
+    btn.Font = Enum.Font.GothamBold
+    btn.Text = text
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.TextSize = 12
+    
+    local btnCorner = Instance.new("UICorner")
+    btnCorner.CornerRadius = UDim.new(0, 6)
+    btnCorner.Parent = btn
+    
+    local btnShadow = Instance.new("ImageLabel")
+    btnShadow.Name = "Shadow"
+    btnShadow.Parent = btn
+    btnShadow.BackgroundTransparency = 1
+    btnShadow.BorderSizePixel = 0
+    btnShadow.Size = UDim2.new(1, 0, 1, 0)
+    btnShadow.ZIndex = -1
+    btnShadow.Image = "rbxassetid://1316045217"
+    btnShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
+    btnShadow.ImageTransparency = 0.7
+    btnShadow.ScaleType = Enum.ScaleType.Slice
+    btnShadow.SliceCenter = Rect.new(10, 10, 118, 118)
+    
+    btn.MouseEnter:Connect(function()
+        game:GetService("TweenService"):Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = color + Color3.fromRGB(20, 20, 20)}):Play()
+    end)
+    
+    btn.MouseLeave:Connect(function()
+        game:GetService("TweenService"):Create(btn, TweenInfo.new(0.2), {BackgroundColor3 = color}):Play()
+    end)
+    
+    return btn
+end
+
+StartButton = createModernButton(ControlButtons, "СТАРТ", Color3.fromRGB(60, 180, 80), 0, 0.32)
+StopButton = createModernButton(ControlButtons, "СТОП", Color3.fromRGB(180, 60, 60), 0.34, 0.32)
+TurboToggle = createModernButton(ControlButtons, "ТУРБО: ВЫКЛ", Color3.fromRGB(80, 80, 180), 0.68, 0.32)
+
+-- Настройки
+SettingsContainer.Name = "SettingsContainer"
+SettingsContainer.Parent = MainContainer
+SettingsContainer.BackgroundTransparency = 1
+SettingsContainer.Position = UDim2.new(0, 20, 0, 240)
+SettingsContainer.Size = UDim2.new(1, -40, 0, 50)
+
+-- Слайдер скорости
+SpeedControl.Name = "SpeedControl"
+SpeedControl.Parent = SettingsContainer
+SpeedControl.BackgroundTransparency = 1
+SpeedControl.Size = UDim2.new(1, 0, 0, 25)
+
+SpeedLabel.Name = "SpeedLabel"
+SpeedLabel.Parent = SpeedControl
+SpeedLabel.BackgroundTransparency = 1
+SpeedLabel.Position = UDim2.new(0, 0, 0, 0)
+SpeedLabel.Size = UDim2.new(0.5, 0, 0, 15)
+SpeedLabel.Font = Enum.Font.Gotham
+SpeedLabel.Text = "Скорость патруля"
+SpeedLabel.TextColor3 = Color3.fromRGB(180, 180, 200)
+SpeedLabel.TextSize = 11
+SpeedLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+SpeedValue.Name = "SpeedValue"
+SpeedValue.Parent = SpeedControl
+SpeedValue.BackgroundTransparency = 1
+SpeedValue.Position = UDim2.new(0.8, 0, 0, 0)
+SpeedValue.Size = UDim2.new(0.2, 0, 0, 15)
+SpeedValue.Font = Enum.Font.GothamBold
+SpeedValue.Text = "50%"
+SpeedValue.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpeedValue.TextSize = 11
+SpeedValue.TextXAlignment = Enum.TextXAlignment.Right
+
+SpeedSlider.Name = "SpeedSlider"
+SpeedSlider.Parent = SpeedControl
+SpeedSlider.BackgroundTransparency = 1
+SpeedSlider.Position = UDim2.new(0, 0, 0, 18)
+SpeedSlider.Size = UDim2.new(1, 0, 0, 10)
+
+SpeedTrack.Name = "SpeedTrack"
+SpeedTrack.Parent = SpeedSlider
+SpeedTrack.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+SpeedTrack.BorderSizePixel = 0
+SpeedTrack.Size = UDim2.new(1, 0, 1, 0)
+
+local TrackCorner = Instance.new("UICorner")
+TrackCorner.CornerRadius = UDim.new(1, 0)
+TrackCorner.Parent = SpeedTrack
+
+SpeedThumb.Name = "SpeedThumb"
+SpeedThumb.Parent = SpeedSlider
+SpeedThumb.BackgroundColor3 = Color3.fromRGB(100, 200, 255)
+SpeedThumb.BorderSizePixel = 0
+SpeedThumb.Position = UDim2.new(0.5, -8, 0, -3)
+SpeedThumb.Size = UDim2.new(0, 16, 0, 16)
+
+local ThumbCorner = Instance.new("UICorner")
+ThumbCorner.CornerRadius = UDim.new(1, 0)
+ThumbCorner.Parent = SpeedThumb
+
+-- Preview карта
+MapPreview.Name = "MapPreview"
+MapPreview.Parent = SettingsContainer
+MapPreview.BackgroundTransparency = 1
+MapPreview.Position = UDim2.new(0, 0, 0, 35)
+MapPreview.Size = UDim2.new(1, 0, 0, 15)
+
+MapLabel.Name = "MapLabel"
+MapLabel.Parent = MapPreview
+MapLabel.BackgroundTransparency = 1
+MapLabel.Size = UDim2.new(0.5, 0, 1, 0)
+MapLabel.Font = Enum.Font.Gotham
+MapLabel.Text = "Территория:"
+MapLabel.TextColor3 = Color3.fromRGB(180, 180, 200)
+MapLabel.TextSize = 11
+MapLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+MapBounds.Name = "MapBounds"
+MapBounds.Parent = MapPreview
+MapBounds.BackgroundTransparency = 1
+MapBounds.Position = UDim2.new(0.5, 0, 0, 0)
+MapBounds.Size = UDim2.new(0.5, 0, 1, 0)
+MapBounds.Font = Enum.Font.Gotham
+MapBounds.Text = "273,3,-69 → 208,3,69"
+MapBounds.TextColor3 = Color3.fromRGB(255, 255, 255)
+MapBounds.TextSize = 11
+MapBounds.TextXAlignment = Enum.TextXAlignment.Right
+
+-- Footer
+Footer.Name = "Footer"
+Footer.Parent = MainContainer
+Footer.BackgroundTransparency = 1
+Footer.Position = UDim2.new(0, 20, 0, 305)
+Footer.Size = UDim2.new(1, -40, 0, 25)
+
+KeybindHint.Name = "KeybindHint"
+KeybindHint.Parent = Footer
+KeybindHint.BackgroundTransparency = 1
+KeybindHint.Size = UDim2.new(0.5, 0, 1, 0)
+KeybindHint.Font = Enum.Font.Gotham
+KeybindHint.Text = "F5 - показать/скрыть"
+KeybindHint.TextColor3 = Color3.fromRGB(120, 120, 140)
+KeybindHint.TextSize = 11
+KeybindHint.TextXAlignment = Enum.TextXAlignment.Left
+
+Version.Name = "Version"
+Version.Parent = Footer
+Version.BackgroundTransparency = 1
+Version.Position = UDim2.new(0.5, 0, 0, 0)
+Version.Size = UDim2.new(0.5, 0, 1, 0)
+Version.Font = Enum.Font.Gotham
+Version.Text = "v2.0 | Patrol Hub"
+Version.TextColor3 = Color3.fromRGB(120, 120, 140)
+Version.TextSize = 11
+Version.TextXAlignment = Enum.TextXAlignment.Right
+
+-- Логика патрулирования
+local PatrolPoints = {}
+local CurrentPointIndex = 1
+local ProcessedPoints = 0
+local DeathCount = 0
+local StartTime = 0
+local IsPatrolling = false
+local TurboMode = false
+local PatrolSpeed = 0.5
+local PatrolConnection = nil
+
+-- Генерация точек
+local function generatePatrolPoints()
+    local points = {}
+    local minX = math.min(PointA.X, PointB.X)
+    local maxX = math.max(PointA.X, PointB.X)
+    local minZ = math.min(PointA.Z, PointB.Z)
+    local maxZ = math.max(PointA.Z, PointB.Z)
+    
+    local step = 3 -- Очень плотная сетка
+    
+    for x = minX, maxX, step do
+        for z = minZ, maxZ, step do
+            table.insert(points, Vector3.new(x, 3, z))
+        end
+    end
+    
+    -- Перемешивание для лучшего покрытия
+    for i = #points, 2, -1 do
+        local j = math.random(i)
+        points[i], points[j] = points[j], points[i]
+    end
+    
+    return points
+end
+
+PatrolPoints = generatePatrolPoints()
+
+local function getHumanoid()
+    return Player.Character and Player.Character:FindFirstChild("Humanoid")
+end
+
+local function getRoot()
+    return Player.Character and Player.Character:FindFirstChild("HumanoidRootPart")
+end
+
+local function updateUI()
+    local coverage = math.floor((ProcessedPoints / #PatrolPoints) * 100)
+    CoverageValue.Text = coverage .. "%"
+    CoverageFill.Size = UDim2.new(coverage / 100, 0, 1, 0)
+    
+    PointsValue.Text = ProcessedPoints .. "/" .. #PatrolPoints
+    DeathsValue.Text = DeathCount
+    
+    if StartTime > 0 then
+        local elapsed = math.floor(os.time() - StartTime)
+        local minutes = math.floor(elapsed / 60)
+        local seconds = elapsed % 60
+        TimeValue.Text = string.format("%02d:%02d", minutes, seconds)
+    end
+end
+
+local function moveToPoint(point)
+    local root = getRoot()
+    local humanoid = getHumanoid()
+    
+    if not root or not humanoid then return false end
+    
+    local speedMultiplier = TurboMode and 2.5 or 1.0
+    humanoid.WalkSpeed = 32 * PatrolSpeed * speedMultiplier
+    
+    local direction = (point - root.Position).Unit
+    root.Velocity = direction * (100 * PatrolSpeed * speedMultiplier)
+    root.CFrame = CFrame.new(root.Position, root.Position + direction)
+    
+    if (root.Position - point).Magnitude < 2 then
+        ProcessedPoints = ProcessedPoints + 1
+        return true
+    end
+    
+    return false
+end
+
+local function startPatrol()
+    if IsPatrolling then return end
+    
+    IsPatrolling = true
+    StartTime = os.time()
+    
+    StatusIndicator.BackgroundColor3 = Color3.fromRGB(100, 255, 100)
+    StatusText.Text = "Патрулирование"
+    StatusText.TextColor3 = Color3.fromRGB(100, 255, 100)
+    
+    PatrolConnection = game:GetService("RunService").Heartbeat:Connect(function()
+        if not IsPatrolling then
+            PatrolConnection:Disconnect()
+            return
+        end
+        
+        local humanoid = getHumanoid()
+        if humanoid and humanoid.Health <= 0 then
+            DeathCount = DeathCount + 1
+            StatusIndicator.BackgroundColor3 = Color3.fromRGB(255, 200, 50)
+            StatusText.Text = "Возрождение..."
+            StatusText.TextColor3 = Color3.fromRGB(255, 200, 50)
+            
+            repeat
+                task.wait(0.5)
+                humanoid = getHumanoid()
+            until humanoid and humanoid.Health > 0
+            
+            StatusIndicator.BackgroundColor3 = Color3.fromRGB(100, 255, 100)
+            StatusText.Text = "Патрулирование"
+            StatusText.TextColor3 = Color3.fromRGB(100, 255, 100)
+            
+            CurrentPointIndex = 1
+        end
+        
+        local root = getRoot()
+        if not root then return end
+        
+        local currentPoint = PatrolPoints[CurrentPointIndex]
+        local reached = moveToPoint(currentPoint)
+        
+        if reached then
+            CurrentPointIndex = CurrentPointIndex + 1
+            if CurrentPointIndex > #PatrolPoints then
+                CurrentPointIndex = 1
+            end
+        end
+        
+        updateUI()
+    end)
+end
+
+local function stopPatrol()
+    IsPatrolling = false
+    StatusIndicator.BackgroundColor3 = Color3.fromRGB(255, 80, 80)
+    StatusText.Text = "Ожидание"
+    StatusText.TextColor3 = Color3.fromRGB(255, 80, 80)
+    
+    if PatrolConnection then
+        PatrolConnection:Disconnect()
+        PatrolConnection = nil
+    end
+    
+    local humanoid = getHumanoid()
+    if humanoid then
+        humanoid.WalkSpeed = 16
+    end
+end
+
+-- Управление кнопками
+StartButton.MouseButton1Click:Connect(function()
+    if not IsPatrolling then
+        startPatrol()
+    end
+end)
+
+StopButton.MouseButton1Click:Connect(function()
+    stopPatrol()
+end)
+
+TurboToggle.MouseButton1Click:Connect(function()
+    TurboMode = not TurboMode
+    if TurboMode then
+        TurboToggle.Text = "ТУРБО: ВКЛ"
+        TurboToggle.BackgroundColor3 = Color3.fromRGB(120, 120, 220)
+    else
+        TurboToggle.Text = "ТУРБО: ВЫКЛ"
+        TurboToggle.BackgroundColor3 = Color3.fromRGB(80, 80, 180)
+    end
+end)
+
+-- Слайдер скорости
+SpeedSlider.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        local connection
+        connection = game:GetService("UserInputService").InputChanged:Connect(function(move)
+            if move.UserInputType == Enum.UserInputType.MouseMovement then
+                local relativeX = (move.Position.X - SpeedSlider.AbsolutePosition.X) / SpeedSlider.AbsoluteSize.X
+                relativeX = math.clamp(relativeX, 0, 1)
+                
+                PatrolSpeed = relativeX
+                SpeedThumb.Position = UDim2.new(relativeX, -8, 0, -3)
+                SpeedValue.Text = math.floor(relativeX * 100) .. "%"
+            end
+        end)
+        
+        game:GetService("UserInputService").InputEnded:Connect(function(endInput)
+            if endInput.UserInputType == Enum.UserInputType.MouseButton1 then
+                connection:Disconnect()
+            end
+        end)
+    end
+end)
+
+-- Закрытие GUI
+CloseBtn.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Горячая клавиша
+local UserInputService = game:GetService("UserInputService")
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    
+    if input.KeyCode == Enum.KeyCode.F5 then
+        MainContainer.Visible = not MainContainer.Visible
+        BlurEffect.Visible = not MainContainer.Visible
+    end
+end)
+
+-- Автовозрождение
+Player.CharacterAdded:Connect(function()
+    if IsPatrolling then
+        task.wait(1)
+    end
+end)
+
+-- Инициализация
+updateUI()
+print("Patrol Hub v2.0 loaded. Press F5 to toggle. Territory: (273,3,-69) to (208,3,69)")
+print("Generated points: " .. #PatrolPoints)
